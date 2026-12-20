@@ -19,6 +19,7 @@ export class CarGameComponent implements OnDestroy {
   // Text UI is drawn here in HTML from the game's events (see WebEvents.cs in the Unity project).
   score = { red: 0, blue: 0 };
   winner: 'red' | 'blue' | null = null;
+  vsBot = false; // red is the player and blue the bot: the win line says Ты / Бот
   suddenDeath = false;
   private bannerTimer?: ReturnType<typeof setTimeout>;
 
@@ -27,7 +28,7 @@ export class CarGameComponent implements OnDestroy {
     if (event.source !== this.frame?.nativeElement.contentWindow || event.data?.source !== 'car-duel') return;
     const { type, data } = event.data;
     if (type === 'score') this.score = { red: data.red, blue: data.blue };
-    if (type === 'matchOver') this.winner = data.winner;
+    if (type === 'matchOver') { this.winner = data.winner; this.vsBot = !!data.vsBot; }
     if (type === 'suddenDeath') {
       this.suddenDeath = true;
       clearTimeout(this.bannerTimer);
