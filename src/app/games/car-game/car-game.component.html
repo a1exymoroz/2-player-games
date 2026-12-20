@@ -56,7 +56,7 @@
       <div class="game-over-overlay">
         <div class="game-over-card">
           <p class="game-over-message" [class]="'game-over-message game-over-message--' + winner">
-            🏆 {{ winner === 'red' ? 'Красный' : 'Синий' }} победил {{ winner === 'red' ? score.red : score.blue }}:{{ winner === 'red' ? score.blue : score.red }}!
+            🏆 {{ winner === 'red' ? (vsBot ? 'Ты' : 'Красный') : (vsBot ? 'Бот' : 'Синий') }} победил {{ winner === 'red' ? score.red : score.blue }}:{{ winner === 'red' ? score.blue : score.red }}!
           </p>
           <button type="button" class="btn btn-secondary" (click)="playAgain()">Ещё раз</button>
         </div>
